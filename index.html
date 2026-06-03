@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1xBet Ecuador — Tu Agente Oficial</title>
+  <meta name="description" content="Regístrate en 1xBet Ecuador con tu agente oficial. Recargas y retiros rápidos con MobCash. Bono de bienvenida con código promocional." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: #020b1a;
+      color: #e8edf5;
+      overflow-x: hidden;
+    }
+
+    :root {
+      /* 1xBet official palette */
+      --blue:        #0066cc;
+      --blue-dark:   #003087;
+      --blue-deeper: #001a4d;
+      --blue-glow:   rgba(0, 102, 204, 0.3);
+      --orange:      #ff6600;
+      --orange-dark: #cc5200;
+      --orange-glow: rgba(255, 102, 0, 0.28);
+      --green:       #00c853;
+      --bg-deep:     #020b1a;
+      --bg-navy:     #041228;
+      --bg-card:     #061830;
+      --bg-card2:    #0a2040;
+      --border:      rgba(0, 102, 204, 0.18);
+      --border-soft: rgba(255,255,255,0.06);
+      --text-muted:  #7a94b8;
+      --text-light:  #b8cde0;
+    }
+
+    /* Background grid */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,102,204,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,102,204,0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .bg-glow {
+      position: fixed; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 600px;
+      background: radial-gradient(ellipse at center, rgba(0,48,135,0.45) 0%, transparent 70%);
+      z-index: 0; pointer-events: none;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(2,11,26,0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar-logo { display: flex; align-items: center; gap: 12px; }
+    .logo-pill {
+      background: var(--blue-dark);
+      border: 1px solid var(--blue);
+      color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 19px; font-weight: 800; letter-spacing: 1.5px;
+      padding: 4px 13px; border-radius: 5px;
+    }
+    .logo-strip {
+      width: 3px; height: 22px;
+      background: linear-gradient(180deg, var(--orange), var(--blue));
+      border-radius: 2px;
+    }
+    .logo-sub { color: var(--text-muted); font-size: 13px; }
+    .topbar-cta {
+      background: var(--orange);
+      color: white; text-decoration: none;
+      padding: 8px 22px; border-radius: 6px;
+      font-size: 14px; font-weight: 700;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 0 20px var(--orange-glow);
+    }
+    .topbar-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    section { position: relative; z-index: 1; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 110px 24px 70px;
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,48,135,0.35);
+      border: 1px solid rgba(0,102,204,0.4);
+      color: #60a8f0;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 20px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-eyebrow .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.75)} }
+
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(54px, 10vw, 100px);
+      font-weight: 800; line-height: 0.93;
+      letter-spacing: -1px; text-transform: uppercase;
+      margin-bottom: 22px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-title em  { color: var(--orange); font-style: normal; }
+    .hero-title .bl { color: #60a8f0; }
+
+    .hero-sub {
+      font-size: 18px; color: var(--text-light);
+      max-width: 530px; line-height: 1.65;
+      margin-bottom: 38px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 52px;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-hero-primary {
+      background: var(--orange); color: white;
+      text-decoration: none; padding: 15px 36px;
+      border-radius: 8px; font-size: 17px; font-weight: 700;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 1px; text-transform: uppercase;
+      transition: all 0.2s;
+      box-shadow: 0 0 32px var(--orange-glow);
+    }
+    .btn-hero-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 6px 44px var(--orange-glow); }
+    .btn-hero-secondary {
+      background: rgba(0,48,135,0.4); color: var(--text-light);
+      text-decoration: none; padding: 15px 30px;
+      border-radius: 8px; font-size: 16px; font-weight: 600;
+      border: 1px solid rgba(0,102,204,0.35);
+      transition: all 0.2s;
+    }
+    .btn-hero-secondary:hover { border-color: var(--blue); color: white; background: rgba(0,48,135,0.6); }
+
+    .promo-badge {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: rgba(0,48,135,0.3);
+      border: 1px solid rgba(255,102,0,0.4);
+      border-radius: 12px; padding: 14px 22px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .promo-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; }
+    .promo-code {
+      font-family: 'Barlow Condensed', monospace;
+      font-size: 22px; font-weight: 700;
+      letter-spacing: 3px; color: var(--orange);
+      cursor: pointer; transition: color 0.2s;
+    }
+    .promo-code:hover { color: #ff8533; }
+    .copy-btn {
+      background: rgba(255,102,0,0.18); border: 1px solid rgba(255,102,0,0.35);
+      color: var(--orange); padding: 5px 12px; border-radius: 5px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      font-family: 'Barlow', sans-serif; transition: background 0.2s;
+    }
+    .copy-btn:hover { background: rgba(255,102,0,0.32); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* STATS STRIP */
+    .stats-strip {
+      background: var(--bg-navy);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 30px 24px;
+    }
+    .stats-inner {
+      max-width: 880px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      text-align: center; padding: 0 16px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 38px; font-weight: 800;
+      color: var(--orange); line-height: 1; margin-bottom: 5px;
+    }
+    .stat-desc { font-size: 13px; color: var(--text-muted); }
+
+    /* SECTIONS */
+    .section-pad { padding: 80px 24px; max-width: 960px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(30px, 5vw, 46px); font-weight: 800;
+      text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 8px;
+    }
+    .section-title em { color: var(--orange); font-style: normal; }
+    .section-sub { color: var(--text-muted); font-size: 15px; margin-bottom: 44px; }
+
+    /* STEPS */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px 22px;
+      position: relative; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .step-card:hover { border-color: rgba(0,102,204,0.55); transform: translateY(-3px); }
+    .step-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+    }
+    .step-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 68px; font-weight: 800;
+      color: rgba(0,102,204,0.1); line-height: 1;
+      position: absolute; top: 8px; right: 14px;
+    }
+    .step-icon { font-size: 30px; margin-bottom: 14px; }
+    .step-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px; }
+    .step-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+    .step-highlight { color: var(--orange); font-weight: 600; }
+
+    /* PAYMENTS */
+    .payments-section {
+      background: var(--bg-navy);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .pay-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .pay-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 19px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px; color: white;
+    }
+    .tag-green { background: rgba(0,200,83,0.15); color: var(--green); font-size: 11px; padding: 3px 9px; border-radius: 4px; font-weight: 700; font-family:'Barlow',sans-serif; }
+    .tag-blue  { background: rgba(0,102,204,0.18); color: #60a8f0;    font-size: 11px; padding: 3px 9px; border-radius: 4px; font-weight: 700; font-family:'Barlow',sans-serif; }
+    .method-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .method-list li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--text-light);
+      padding: 9px 12px;
+      background: rgba(0,102,204,0.07);
+      border-radius: 7px; border: 1px solid rgba(0,102,204,0.12);
+    }
+    .method-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .pay-note { font-size: 12px; color: var(--text-muted); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
+
+    /* BENEFITS */
+    .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .benefit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+      display: flex; gap: 14px; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .benefit-card:hover { border-color: rgba(0,102,204,0.45); }
+    .benefit-icon {
+      width: 42px; height: 42px; border-radius: 9px;
+      background: rgba(0,48,135,0.5);
+      border: 1px solid rgba(0,102,204,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .benefit-title { font-size: 15px; font-weight: 600; color: white; margin-bottom: 5px; }
+    .benefit-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* FORM SECTION */
+    .form-section {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+    }
+    .form-container { max-width: 620px; margin: 0 auto; padding: 80px 24px; }
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0,102,204,0.3);
+      border-radius: 18px; padding: 40px;
+      box-shadow: 0 0 80px rgba(0,48,135,0.25), 0 0 0 1px rgba(255,102,0,0.08);
+      position: relative; overflow: hidden;
+    }
+    .form-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue), var(--orange));
+    }
+    .form-header { text-align: center; margin-bottom: 32px; }
+    .form-badge {
+      display: inline-block;
+      background: rgba(255,102,0,0.12); border: 1px solid rgba(255,102,0,0.3);
+      color: var(--orange); font-size: 12px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .form-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 34px; font-weight: 800; text-transform: uppercase;
+      line-height: 1.1; margin-bottom: 8px; color: white;
+    }
+    .form-subtitle { font-size: 14px; color: var(--text-muted); }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.9px; }
+    .form-input, .form-select {
+      background: rgba(0,48,135,0.2);
+      border: 1px solid rgba(0,102,204,0.25);
+      border-radius: 8px; color: white;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px; padding: 11px 14px;
+      transition: border-color 0.2s, background 0.2s; width: 100%;
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: rgba(0,48,135,0.35);
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.18); }
+    .form-select { cursor: pointer; }
+    .form-select option { background: #041228; color: white; }
+
+    .promo-field-wrap { position: relative; }
+    .promo-field-wrap .form-input {
+      background: rgba(255,102,0,0.08);
+      border-color: rgba(255,102,0,0.3);
+      color: var(--orange); font-weight: 700; letter-spacing: 2px;
+    }
+    .promo-lock { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); opacity: 0.45; font-size: 16px; }
+
+    .consent-check {
+      display: flex; gap: 10px; align-items: flex-start;
+      margin-bottom: 20px; font-size: 13px;
+      color: var(--text-muted); line-height: 1.55;
+    }
+    .consent-check input[type=checkbox] { margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); }
+
+    .btn-submit {
+      width: 100%; background: var(--orange); color: white;
+      border: none; border-radius: 9px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 21px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 16px; cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 0 36px var(--orange-glow);
+    }
+    .btn-submit:hover { background: var(--orange-dark); transform: translateY(-1px); box-shadow: 0 8px 44px var(--orange-glow); }
+    .btn-submit:active { transform: scale(0.99); }
+
+    .form-footer-note {
+      text-align: center; font-size: 12px;
+      color: var(--text-muted); margin-top: 14px; line-height: 1.6;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--bg-card2);
+      border: 1px solid var(--green);
+      border-radius: 10px; padding: 13px 20px;
+      font-size: 14px; color: white; z-index: 999;
+      transform: translateY(70px); opacity: 0;
+      transition: all 0.3s ease;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg-navy);
+      border-top: 1px solid var(--border);
+      padding: 32px 24px; text-align: center;
+    }
+    .footer-inner { max-width: 880px; margin: 0 auto; }
+    .footer-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .footer-links { display: flex; gap: 20px; justify-content: center; margin-bottom: 16px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-disclaimer { font-size: 12px; color: var(--text-muted); line-height: 1.7; max-width: 580px; margin: 0 auto; }
+
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed; bottom: 22px; left: 22px; z-index: 200;
+      text-decoration: none; display: flex; align-items: center; gap: 10px;
+      background: #25d366; color: white;
+      font-size: 14px; font-weight: 700;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.3px;
+      padding: 11px 20px; border-radius: 50px;
+      box-shadow: 0 4px 22px rgba(37,211,102,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover { transform: translateY(-2px); box-shadow: 0 7px 30px rgba(37,211,102,0.55); }
+    .wa-float svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+    /* DIVIDER ACCENT */
+    .divider-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right:none; }
+      .stat-item:nth-child(3),
+      .stat-item:nth-child(4) { border-top: 1px solid var(--border); }
+      .stat-item:nth-child(4) { border-right: none; }
+      .steps-grid, .pay-grid, .benefits-grid { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .form-card { padding: 24px 18px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .topbar .logo-sub { display: none; }
+      .topbar .logo-strip { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-pill">1xBet</div>
+    <div class="logo-strip"></div>
+    <span class="logo-sub">Agente Oficial · Ecuador</span>
+  </div>
+  <a href="#registro" class="topbar-cta">Registrarme ahora</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="dot"></span> Agente Oficial Verificado · Ecuador
+  </div>
+
+  <h1 class="hero-title">
+    Apuesta <em>grande</em>,<br>
+    gana en <span class="bl">grande</span>
+  </h1>
+
+  <p class="hero-sub">
+    Regístrate con tu agente de confianza en Ecuador.
+    Recargas y retiros rápidos con MobCash, atención personalizada
+    y el mejor bono de bienvenida de 1xBet.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="https://reffpa.com/L?tag=d_5666160m_97c_&site=5666160&ad=97" target="_blank" rel="noopener" class="btn-hero-primary">
+      🎯 Abrir mi cuenta 1xBet
+    </a>
+    <a href="#registro" class="btn-hero-secondary">
+      Hablar con el agente
+    </a>
+  </div>
+
+  <div class="promo-badge">
+    <div>
+      <div class="promo-label">Código promocional</div>
+      <div class="promo-code" id="promoCode" onclick="copiarCodigo()" title="Clic para copiar">1X_4962097</div>
+    </div>
+    <button class="copy-btn" onclick="copiarCodigo()">Copiar 📋</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">+500</div>
+      <div class="stat-desc">Deportes disponibles</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24h</div>
+      <div class="stat-desc">Retiros rápidos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$200</div>
+      <div class="stat-desc">Bono de bienvenida</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-desc">Pagos garantizados</div>
+    </div>
+  </div>
+</div>
+
+<!-- CÓMO FUNCIONA -->
+<section>
+  <div class="section-pad">
+    <div class="section-title">¿Cómo <em>funciona</em>?</div>
+    <p class="section-sub">En 3 simples pasos ya estás apostando</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">Llena el formulario</div>
+        <div class="step-desc">
+          Regístrate abajo con tus datos. Tu agente te contacta por WhatsApp en minutos.
+          El código <span class="step-highlight">1X_4962097</span> se aplica automáticamente.
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">💳</div>
+        <div class="step-title">Realiza tu recarga</div>
+        <div class="step-desc">
+          Deposita a través de tu agente usando <span class="step-highlight">MobCash</span>,
+          transferencia bancaria o efectivo. Mínimo $5 USD.
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🏆</div>
+        <div class="step-title">Apuesta y cobra</div>
+        <div class="step-desc">
+          Disfruta miles de mercados. Cuando ganes, tu agente
+          procesa tu retiro en menos de 24 horas directo a tu cuenta.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- MÉTODOS DE PAGO -->
+<section class="payments-section">
+  <div class="section-pad">
+    <div class="section-title">Métodos de <em>pago</em></div>
+    <p class="section-sub">Gestionados por tu agente con MobCash · Ecuador</p>
+    <div class="pay-grid">
+      <div class="pay-card">
+        <div class="pay-title">
+          💰 Recargas <span class="tag-green">DEPÓSITO</span>
+        </div>
+        <ul class="method-list">
+          <li>MobCash — transferencia instantánea</li>
+          <li>Banco Pichincha / Pacífico / Guayaquil</li>
+          <li>Depósito en efectivo (punto acordado)</li>
+          <li>PayPal</li>
+          <li>Criptomonedas — USDT, BTC</li>
+        </ul>
+        <p class="pay-note">⚡ Acreditación en menos de 15 minutos · Mínimo $5 USD</p>
+      </div>
+      <div class="pay-card">
+        <div class="pay-title">
+          🏧 Retiros <span class="tag-blue">COBRO</span>
+        </div>
+        <ul class="method-list">
+          <li>MobCash — rápido y seguro</li>
+          <li>Transferencia bancaria a tu cuenta</li>
+          <li>Retiro en efectivo (Ibarra y más ciudades)</li>
+          <li>PayPal</li>
+          <li>Criptomonedas — USDT, BTC</li>
+        </ul>
+        <p class="pay-note">⏱ Tiempo de pago: 2 – 24 horas · Mínimo $10 USD</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- BENEFICIOS -->
+<section>
+  <div class="section-pad">
+    <div class="section-title">¿Por qué con <em>nosotros</em>?</div>
+    <p class="section-sub">Tu agente oficial en Ecuador marca la diferencia</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <div>
+          <div class="benefit-title">Atención personalizada</div>
+          <div class="benefit-desc">Tu agente siempre disponible por WhatsApp para resolver dudas y gestionar todas tus operaciones.</div>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <div>
+          <div class="benefit-title">Recargas y retiros rápidos</div>
+          <div class="benefit-desc">Sin demoras. Con MobCash y banca local ecuatoriana para que tengas tu dinero cuando lo necesitas.</div>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎁</div>
+        <div>
+          <div class="benefit-title">Bono de bienvenida</div>
+          <div class="benefit-desc">Con el código <strong style="color:var(--orange)">1X_4962097</strong> recibes hasta $200 USD de bono en tu primera recarga.</div>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔒</div>
+        <div>
+          <div class="benefit-title">Plataforma segura y licenciada</div>
+          <div class="benefit-desc">1xBet opera con licencia internacional. Tu dinero está protegido y tus pagos son 100% garantizados.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO -->
+<section class="form-section" id="registro">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="form-header">
+        <div class="form-badge">✨ Registro gratuito</div>
+        <div class="form-title">Quiero <em style="color:var(--orange)">empezar</em> a ganar</div>
+        <p class="form-subtitle">Completa tus datos · Te contactamos por WhatsApp en minutos</p>
+      </div>
+
+      <form id="regForm" onsubmit="enviarPorWhatsApp(event)">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Nombre *</label>
+            <input type="text" class="form-input" id="f-nombre" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Apellido *</label>
+            <input type="text" class="form-input" id="f-apellido" placeholder="Tu apellido" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp *</label>
+            <input type="tel" class="form-input" id="f-whatsapp" placeholder="+593 99 999 9999" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ciudad *</label>
+            <select class="form-select" id="f-ciudad" required>
+              <option value="">Selecciona...</option>
+              <option>Ibarra</option>
+              <option>Quito</option>
+              <option>Guayaquil</option>
+              <option>Cuenca</option>
+              <option>Ambato</option>
+              <option>Loja</option>
+              <option>Manta</option>
+              <option>Santo Domingo</option>
+              <option>Otra ciudad</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Método de pago preferido</label>
+            <select class="form-select" id="f-metodo">
+              <option value="">Selecciona un método...</option>
+              <option>MobCash</option>
+              <option>Transferencia bancaria</option>
+              <option>Efectivo</option>
+              <option>PayPal</option>
+              <option>Criptomonedas</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Monto aproximado de primera recarga</label>
+            <select class="form-select" id="f-monto">
+              <option value="">Selecciona...</option>
+              <option>$5 - $20 USD</option>
+              <option>$20 - $50 USD</option>
+              <option>$50 - $100 USD</option>
+              <option>Más de $100 USD</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Código promocional</label>
+            <div class="promo-field-wrap">
+              <input type="text" class="form-input" id="f-promo" value="1X_4962097" readonly />
+              <span class="promo-lock">🔒</span>
+            </div>
+          </div>
+        </div>
+
+        <label class="consent-check">
+          <input type="checkbox" id="f-consent" required />
+          Acepto que el agente me contacte por WhatsApp para gestionar mi cuenta de 1xBet. Confirmo que soy mayor de 18 años.
+        </label>
+
+        <button type="submit" class="btn-submit">
+          🚀 Enviar y que me contacten
+        </button>
+        <p class="form-footer-note">
+          Al registrarte usas el link de afiliado oficial de 1xBet Ecuador.<br>
+          El código <strong style="color:var(--orange)">1X_4962097</strong> se aplica en tu primera recarga.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="logo-pill">1xBet</div>
+      <span style="color:var(--text-muted);font-size:14px;">Agente Oficial Ecuador</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://reffpa.com/L?tag=d_5666160m_97c_&site=5666160&ad=97" target="_blank" rel="noopener">Registrarme en 1xBet</a>
+      <a href="#registro">Contactar agente</a>
+    </div>
+    <p class="footer-disclaimer">
+      Este sitio es operado por un agente independiente autorizado de 1xBet. Las apuestas deportivas implican riesgo económico.
+      Solo mayores de 18 años. Juega con responsabilidad. El agente no es responsable de pérdidas ocurridas en la plataforma 1xBet.
+    </p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/593997201130?text=Hola%2C%20quiero%20registrarme%20en%201xBet%20con%20el%20agente" target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  Hablar con el agente
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span>
+  <span id="toastMsg">Acción completada</span>
+</div>
+
+<script>
+  const CONFIG = {
+    whatsappNumber: "593997201130",
+    promoCode:      "1X_4962097",
+    affiliateLink:  "https://reffpa.com/L?tag=d_5666160m_97c_&site=5666160&ad=97"
+  };
+
+  function copiarCodigo() {
+    navigator.clipboard.writeText(CONFIG.promoCode).then(() => {
+      showToast('✅', '¡Código copiado! Pégalo al registrarte en 1xBet');
+    }).catch(() => {
+      showToast('📋', 'Código: ' + CONFIG.promoCode);
+    });
+  }
+
+  function enviarPorWhatsApp(e) {
+    e.preventDefault();
+    const nombre   = document.getElementById('f-nombre').value.trim();
+    const apellido = document.getElementById('f-apellido').value.trim();
+    const wa       = document.getElementById('f-whatsapp').value.trim();
+    const ciudad   = document.getElementById('f-ciudad').value;
+    const metodo   = document.getElementById('f-metodo').value   || 'No especificado';
+    const monto    = document.getElementById('f-monto').value    || 'No especificado';
+
+    const msg =
+      `🎯 *NUEVO REGISTRO 1xBet Ecuador*\n\n` +
+      `👤 *Nombre:* ${nombre} ${apellido}\n` +
+      `📱 *WhatsApp:* ${wa}\n` +
+      `📍 *Ciudad:* ${ciudad}\n` +
+      `💳 *Método de pago:* ${metodo}\n` +
+      `💵 *Primera recarga aprox:* ${monto}\n` +
+      `🎁 *Código promo:* ${CONFIG.promoCode}\n\n` +
+      `🔗 Link de registro: ${CONFIG.affiliateLink}`;
+
+    window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast('🚀', '¡Abriendo WhatsApp! Te contactaremos muy pronto.');
+    document.getElementById('regForm').reset();
+    document.getElementById('f-promo').value = CONFIG.promoCode;
+  }
+
+  function showToast(icon, msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastIcon').textContent = icon;
+    document.getElementById('toastMsg').textContent  = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4200);
+  }
+</script>
+</body>
+</html>
